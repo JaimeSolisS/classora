@@ -42,7 +42,8 @@ front end on a Python FastAPI API, backed by PostgreSQL with Procrastinate for
 background jobs, all running in Docker Compose. It is deployed to AWS with
 Terraform, tested and shipped through GitHub Actions (DEV automatically, PROD
 after approval, with automatic rollback), and monitored with logs, metrics and
-traces in Grafana.
+traces in Grafana. The deployed AWS resources no longer exist, so the hosted
+environments are offline; the app still runs locally with Docker.
 
 The code was not written by hand: a team of AI agents (an orchestrator, a
 product manager, a software engineer and a QA engineer, each with its own role
@@ -69,7 +70,7 @@ step in.
 | Application (one command) | `make start`, then <http://127.0.0.1:5173> ([Run it on your machine](#run-it-on-your-machine)) |
 | Tests (one command) | `make test`: unit, integration and web tests ([Tests](#tests)) |
 | Containers | Docker Compose for the whole system, database included |
-| Deployment | DEV <https://dev.classora.dev> (sign in as [the visitor](#sign-in-to-dev-as-the-visitor)) and PROD <https://app.classora.dev> |
+| Deployment | DEV <https://dev.classora.dev> (sign in as [the visitor](#sign-in-to-dev-as-the-visitor)) and PROD <https://app.classora.dev> (no longer online: the deployed AWS resources were deleted) |
 | CI/CD and rollback | Tests on every pull request, automatic deploy to DEV, manual approved deploy to PROD, automatic rollback ([From pull request to production](#from-pull-request-to-production)) |
 | Observability | Logs, metrics and traces sharing one trace ID, in Grafana ([Monitoring and alerts](#monitoring-and-alerts), [screenshot](#screenshots)) |
 | Alerts | E-mail alerts on user impact ([alert list](_docs/runbooks/monitoring.md#alerts)) |
@@ -142,9 +143,9 @@ The full feature list is in the
 ## Try it
 
 > **The hosted environments are no longer available.** DEV, PROD and Grafana
-> were online only for the course review period and have since been shut
-> down, so the links below no longer work. You can still run the whole app
-> on your own machine with Docker and one command: see
+> were online only for the course review period; the deployed AWS resources
+> no longer exist, so the links below no longer work. You can still run the
+> whole app on your own machine with Docker and one command: see
 > [Run it on your machine](#run-it-on-your-machine).
 
 | Where | Link |
@@ -430,9 +431,10 @@ Classora was built in four weeks (from 2026-10-16) by the agent team above:
 
 ## Status
 
-**Pre-alpha, live in production** (first release v2026.11.15-18e2fec).
+**Pre-alpha.** It ran in production from the first release
+(v2026.11.15-18e2fec); the deployed AWS resources no longer exist.
 - **Built:** every feature in the [full README](_docs/Full_README.md#features)
-  works end to end on DEV and PROD.
+  worked end to end on DEV and PROD, and works locally with `make start`.
 - **Hardening done:**
   - a security review found no critical or high issues
     ([security review](_docs/security-review.md));

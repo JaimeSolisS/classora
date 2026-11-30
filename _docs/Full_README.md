@@ -36,6 +36,11 @@ flowchart LR
 
 ## Status
 
+> **The deployed resources no longer exist.** All AWS resources for DEV, PROD
+> and monitoring were deleted after the course review period, so the
+> environment links below are offline. The deployment design is kept for
+> reference; the app still runs locally with Docker.
+
 **Pre-alpha.** The features below run on a local development stack. A DEV
 environment runs on AWS (one EC2 host with Caddy HTTPS and the Compose stacks
 under systemd, created with Terraform), every merge to `develop` deploys
@@ -1589,6 +1594,10 @@ flowchart TB
 ```
 
 ## Deployment
+
+> **The deployed resources no longer exist.** Everything below describes the
+> AWS setup as it ran; all of its resources have since been deleted and the
+> deploy workflows are disabled.
 
 Milestone M9 builds this AWS setup
 ([ADR-0010 to ADR-0014](architecture.md#9-deployment-operations-and-observability-approved)).
