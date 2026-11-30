@@ -9,6 +9,55 @@ who attended, what each family owes and what each tutor earns.**
 > Looking for every command and setting? See the
 > [full README](_docs/Full_README.md).
 
+## Table of contents
+
+- [Overview](#overview)
+- [For reviewers](#for-reviewers)
+- [The problem](#the-problem)
+- [What Classora does](#what-classora-does)
+- [Try it](#try-it)
+  - [Sign in to DEV as the visitor](#sign-in-to-dev-as-the-visitor)
+  - [Screenshots](#screenshots)
+  - [Run it on your machine](#run-it-on-your-machine)
+- [How it is built](#how-it-is-built)
+- [Tests](#tests)
+- [From pull request to production](#from-pull-request-to-production)
+- [Monitoring and alerts](#monitoring-and-alerts)
+- [How the work is done: a team of AI agents](#how-the-work-is-done-a-team-of-ai-agents)
+- [Lessons learned](#lessons-learned)
+  - [What we'd do differently](#what-wed-do-differently)
+- [Status](#status)
+- [Documentation](#documentation)
+
+## Overview
+
+This project, developed as the final submission for the
+[AI Dev Tools Zoomcamp 2026](https://github.com/DataTalksClub/ai-dev-tools-zoomcamp)
+by [DataTalks.Club](https://datatalks.club/), builds Classora, a web app that
+runs a small tutoring center end to end. Staff schedule individual, group and
+course classes, tutors take attendance and write session notes, families
+follow progress and see what they owe, and finance staff charge families,
+record payments and prepare tutor payroll. The app is a React and TypeScript
+front end on a Python FastAPI API, backed by PostgreSQL with Procrastinate for
+background jobs, all running in Docker Compose. It is deployed to AWS with
+Terraform, tested and shipped through GitHub Actions (DEV automatically, PROD
+after approval, with automatic rollback), and monitored with logs, metrics and
+traces in Grafana.
+
+The code was not written by hand: a team of AI agents (an orchestrator, a
+product manager, a software engineer and a QA engineer, each with its own role
+document) worked through public GitHub issues one at a time, while I took the
+product decisions.
+
+This was my first time building a whole product this way. Instead of writing
+the code myself, my work was writing the specification, the process and the
+context docs the agents read, settling questions when they got stuck, and
+checking what they shipped. It was a great opportunity to learn how far AI
+development tools can go on a real project, and where a person still has to
+step in.
+
+![Certificate](_docs/images/certificate.png)
+
 ## For reviewers
 
 | Area | Where to find it |
@@ -91,6 +140,12 @@ The full feature list is in the
 [specification](_docs/spec.md).
 
 ## Try it
+
+> **The hosted environments are no longer available.** DEV, PROD and Grafana
+> were online only for the course review period and have since been shut
+> down, so the links below no longer work. You can still run the whole app
+> on your own machine with Docker and one command: see
+> [Run it on your machine](#run-it-on-your-machine).
 
 | Where | Link |
 |---|---|
